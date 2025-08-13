@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Good - Fast - Cheap</title>
+</head>
+<body>
+<h3> GU CỦA BẠN LÀ GÌ</h3>
+
+<label>
+    <input type="checkbox" id="good" onchange="checkOptions()"> Good
+</label><br><br>
+
+<label>
+    <input type="checkbox" id="fast" onchange="checkOptions()"> Rich
+</label><br><br>
+
+<label>
+    <input type="checkbox" id="cheap" onchange="checkOptions()"> Beautiful
+</label><br><br>
+
+<script>
+    function checkOptions() {
+        let good = document.getElementById("good");
+        let fast = document.getElementById("fast");
+        let cheap = document.getElementById("cheap");
+
+
+        if (good.checked && fast.checked && cheap.checked) {
+            // Nếu GOOD vừa được bật
+            if (good === event.target) {
+                cheap.checked = false;
+            }
+            // Nếu FAST vừa được bật
+            else if (fast === event.target) {
+                good.checked = false;
+            }
+            // Nếu CHEAP vừa được bật
+            else if (cheap === event.target) {
+                fast.checked = false;
+            }
+        }
+    }
+</script>
+</body>
+</html>
